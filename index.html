@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>푸시업 카운터</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 최초 1회: 시트 URL 설정 -->
+  <section id="setup" class="screen hidden">
+    <h1>최초 설정</h1>
+    <p>구글 Apps Script 웹앱 URL을 붙여넣으세요. (README 참고)</p>
+    <input id="sheetUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+    <button id="saveUrl">저장</button>
+  </section>
+
+  <!-- 그날 첫 시작: 목표 입력 -->
+  <section id="goalSetup" class="screen hidden">
+    <h1>오늘 목표</h1>
+    <p>오늘 할 푸시업 목표 개수를 입력하세요.</p>
+    <input id="goalInput" type="number" min="1" inputmode="numeric" placeholder="예: 100" />
+    <button id="saveGoal">시작</button>
+  </section>
+
+  <!-- 운동 화면 -->
+  <section id="workout" class="screen hidden">
+    <video id="video" playsinline muted></video>
+    <div id="overlay">
+      <div id="progress">오늘 0 / 목표 0</div>
+      <div id="count">0</div>
+      <div id="status"></div>
+    </div>
+    <button id="saveSet">세트 저장</button>
+  </section>
+
+  <script type="module" src="app/main.js"></script>
+</body>
+</html>

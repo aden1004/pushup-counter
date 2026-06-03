@@ -1,0 +1,43 @@
+/* 푸시업 카운터 화면 스타일 — 큰 숫자 중심의 풀스크린 레이아웃 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: #000; color: #fff; }
+.hidden { display: none !important; }
+
+.screen { min-height: 100vh; padding: 24px; }
+#setup, #goalSetup {
+  display: flex; flex-direction: column; gap: 16px;
+  justify-content: center; align-items: stretch; max-width: 480px; margin: 0 auto;
+}
+#setup input, #goalSetup input {
+  font-size: 20px; padding: 14px; border-radius: 10px; border: none;
+}
+button {
+  font-size: 20px; padding: 16px; border: none; border-radius: 12px;
+  background: #2e7d32; color: #fff; cursor: pointer;
+}
+
+#workout { position: relative; padding: 0; }
+#video {
+  width: 100vw; height: 100vh; object-fit: cover; transform: scaleX(-1);
+  background: #111;
+}
+#overlay {
+  position: absolute; inset: 0; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+#progress {
+  position: absolute; top: env(safe-area-inset-top, 16px); left: 0; right: 0;
+  text-align: center; font-size: 22px; text-shadow: 0 2px 6px #000;
+}
+#count {
+  font-size: 40vw; font-weight: 800; line-height: 1; text-shadow: 0 4px 16px #000;
+}
+#status {
+  position: absolute; bottom: 120px; left: 16px; right: 16px;
+  text-align: center; font-size: 22px; text-shadow: 0 2px 6px #000;
+  background: rgba(0,0,0,0.45); padding: 12px; border-radius: 12px;
+}
+#workout.ready #video { outline: 8px solid #2e7d32; outline-offset: -8px; }
+#saveSet {
+  position: absolute; bottom: env(safe-area-inset-bottom, 24px); left: 24px; right: 24px;
+}
