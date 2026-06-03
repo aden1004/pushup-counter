@@ -79,14 +79,19 @@ async function startWorkout() {
   setStatus('카메라를 준비하는 중...');
 
   const video = $('video');
-  const stream = await navigator.mediaDevices.getUserMedia({
-    video: { facingMode: 'environment' },
-    audio: false,
-  });
-  video.srcObject = stream;
-  await video.play();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'environment' },
+      audio: false,
+    });
+    video.srcObject = stream;
+    await video.play();
 
-  await initPose();
+    await initPose();
+  } catch (e) {
+    setStatus('카메라를 시작할 수 없습니다. 카메라 권한을 허용했는지 확인하고 새로고침 해주세요.');
+    return;
+  }
   $('saveSet').onclick = onSaveSet;
 
   requestAnimationFrame(loop);
@@ -161,6 +166,11 @@ function handleCounting(pose) {
 
 function handleLost() {
   if (phase !== 'counting') {
+    if (phase === 'countdown') {
+      phase = 'calibrating';
+      readySince = null;
+      countdownEnds = 0;
+    }
     setStatus('사람이 보이지 않아요. 화면 안에 들어와 주세요.');
     return;
   }
