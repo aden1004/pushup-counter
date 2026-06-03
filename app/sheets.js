@@ -21,7 +21,9 @@ async function post(payload) {
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify(payload),
   });
-  return res.json();
+  const json = await res.json();
+  if (json.ok === false) throw new Error(json.error || 'Apps Script error');
+  return json;
 }
 
 export function saveGoal(goal) {

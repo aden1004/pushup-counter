@@ -62,18 +62,22 @@ async function boot() {
     $('saveGoal').onclick = async () => {
       const g = parseInt($('goalInput').value, 10);
       if (!g || g < 1) return;
-      await saveGoal(g);
+      try {
+        await saveGoal(g);
+      } catch (e) {
+        setStatus('목표 저장에 실패했어요. 시트 연결을 확인해주세요.');
+        return;
+      }
       goal = g;
       startWorkout();
     };
     return;
   }
   goal = today.goal;
-  announceGoal(goal);
-  startWorkout();
+  startWorkout(true);
 }
 
-async function startWorkout() {
+async function startWorkout(announce = false) {
   show('workout');
   updateProgress();
   setStatus('카메라를 준비하는 중...');
@@ -88,6 +92,7 @@ async function startWorkout() {
     await video.play();
 
     await initPose();
+    if (announce) announceGoal(goal);
   } catch (e) {
     setStatus('카메라를 시작할 수 없습니다. 카메라 권한을 허용했는지 확인하고 새로고침 해주세요.');
     return;
@@ -189,7 +194,9 @@ async function onSaveSet() {
   setStatus('저장 중...');
   try {
     const res = await logSet(setCount);
-    cumulative = res.cumulative;
+    cumulative = (typeof res.cumulative === 'number' && !Number.isNaN(res.cumulative))
+      ? res.cumulative
+      : cumulative + setCount;
   } catch (e) {
     cumulative += setCount;
   }
