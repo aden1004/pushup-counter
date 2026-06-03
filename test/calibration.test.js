@@ -42,6 +42,16 @@ test('관절이 화면 밖이면 ready 아님', () => {
   assert.ok(r.issues.some((s) => s.includes('화면 밖')));
 });
 
+test('오른쪽이 더 잘 보이면 side는 right', () => {
+  const p = goodPose();
+  p.leftShoulder.visibility = 0.3;
+  p.leftElbow.visibility = 0.3;
+  p.leftWrist.visibility = 0.3;
+  const r = evaluateReadiness(p);
+  assert.equal(r.side, 'right');
+  assert.equal(r.ready, true);
+});
+
 test('정면(양 어깨가 멀리 떨어짐)이면 옆모습 안내', () => {
   const p = goodPose();
   p.leftShoulder.x = 0.35;

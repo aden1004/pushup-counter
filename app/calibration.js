@@ -36,9 +36,11 @@ export function evaluateReadiness(pose, opts = {}) {
     issues.push(`${names}이(가) 화면 밖이에요. 몸 전체가 들어오게 맞춰주세요.`);
   }
 
-  const dx = Math.abs(pose.leftShoulder.x - pose.rightShoulder.x);
-  if (dx > o.sideMaxShoulderDx) {
-    issues.push('옆모습이 보이게 돌아서세요.');
+  if (pose.leftShoulder && pose.rightShoulder) {
+    const dx = Math.abs(pose.leftShoulder.x - pose.rightShoulder.x);
+    if (dx > o.sideMaxShoulderDx) {
+      issues.push('옆모습이 보이게 돌아서세요.');
+    }
   }
 
   return { ready: issues.length === 0, issues, side };
